@@ -1,0 +1,162 @@
+{
+  "id": "102019c5d2fcf81765f8cc6e8903620a17b",
+  "version": "102019c826c1ef679ae828eec303a4b27e5",
+  "schema": {
+    "name": "customization",
+    "description": "User platform customization preferences",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the customization record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Reference to the user",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal relation"
+        }
+      },
+      {
+        "name": "theme_color",
+        "description": "Hex string representing theme color preference",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User preference"
+        },
+        "nullable": true,
+        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+      },
+      {
+        "name": "accent_color",
+        "description": "Hex string representing accent color preference",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User preference"
+        },
+        "nullable": true,
+        "pattern": "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$"
+      },
+      {
+        "name": "dashboard_layout",
+        "description": "JSON string representing dashboard layout configuration",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User preference"
+        },
+        "nullable": true
+      },
+      {
+        "name": "notifications_enabled",
+        "description": "Whether notifications are enabled for the user",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User preference"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "699a38334231670aa1c08ef8",
+    "root": "69908dc61925cde7a6b343b5",
+    "project": "69908dc61925cde7a6b343b4",
+    "user": "a851d3c0-60d1-70cc-fc0e-e26cfe9c4b3e"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

@@ -1,0 +1,196 @@
+{
+  "id": "102019c5d2fa9517f2aa17b7606d225f30d",
+  "version": "102019c5d2fa9517ddd9c3a4b7182d721e9",
+  "schema": {
+    "name": "subscription",
+    "description": "Tracks user subscriptions to Pro plan",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the subscription",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Reference to the user who owns the subscription",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal relation"
+        }
+      },
+      {
+        "name": "plan_type",
+        "description": "Type of the subscription plan",
+        "type": 100,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business data"
+        },
+        "enumeration": [
+          {
+            "value": "Unspecified"
+          },
+          {
+            "number": 1,
+            "value": "Free"
+          },
+          {
+            "number": 2,
+            "value": "Pro"
+          }
+        ]
+      },
+      {
+        "name": "subscribed_at",
+        "description": "Timestamp when the user subscribed",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business data"
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "expires_at",
+        "description": "Timestamp when the subscription expires",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business data"
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "is_active",
+        "description": "Whether the subscription is currently active",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Status flag"
+        }
+      },
+      {
+        "name": "device_fingerprint",
+        "description": "Device fingerprint to prevent abuse",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Security identification"
+        },
+        "nullable": true
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "is_active"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "device_fingerprint"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "6990af6569a8fa68c5c8d5a6",
+    "root": "69908dc61925cde7a6b343b5",
+    "project": "69908dc61925cde7a6b343b4",
+    "user": "a851d3c0-60d1-70cc-fc0e-e26cfe9c4b3e"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

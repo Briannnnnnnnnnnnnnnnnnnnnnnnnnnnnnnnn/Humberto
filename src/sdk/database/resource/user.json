@@ -1,0 +1,129 @@
+{
+  "id": "102019c5d0f7fe572f0a20282f476c3c43d",
+  "version": "102019c826c1ef679ae828eec303a4b27e5",
+  "schema": {
+    "name": "user",
+    "description": "Entity representing a registered user in the system",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the user",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "email",
+        "description": "Unique email address of the user",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 3,
+          "reason": "Personally Identifiable Information (PII)"
+        },
+        "format": "email"
+      },
+      {
+        "name": "hashed_password",
+        "description": "Encrypted password hash for authentication",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 4,
+          "reason": "Authentication credential"
+        },
+        "encryption": true,
+        "format": "password"
+      },
+      {
+        "name": "name",
+        "description": "Display name of the user",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "User profile data"
+        }
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "email"
+        ],
+        "unique": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      }
+    ]
+  },
+  "task": {
+    "id": "699a38334231670aa1c08ef8",
+    "root": "69908dc61925cde7a6b343b5",
+    "project": "69908dc61925cde7a6b343b4",
+    "user": "a851d3c0-60d1-70cc-fc0e-e26cfe9c4b3e"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}

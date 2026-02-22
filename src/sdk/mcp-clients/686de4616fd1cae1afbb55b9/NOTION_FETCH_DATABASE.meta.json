@@ -1,0 +1,6 @@
+{
+  "integrationId": "mcp:686de4616fd1cae1afbb55b9",
+  "name": "NOTION_FETCH_DATABASE",
+  "description": "Fetches a Notion database's structural metadata (properties, title, etc.) via its `database_id`, not the data entries; `database_id` must reference an existing database.",
+  "docPath": "src/sdk/mcp-clients/686de4616fd1cae1afbb55b9/NOTION_FETCH_DATABASE.md"
+}

@@ -1,0 +1,206 @@
+{
+  "id": "102019c5d2fa9517ec0ba6f21f0705fbe0b",
+  "version": "102019c5d2fa9517ddd9c3a4b7182d721e9",
+  "schema": {
+    "name": "jam",
+    "description": "Entity representing a jam session configuration and status",
+    "fields": [
+      {
+        "name": "id",
+        "description": "Unique identifier for the jam",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "System identifier"
+        }
+      },
+      {
+        "name": "data_creator",
+        "description": "id of the user who creates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "data_updater",
+        "description": "id of the user who updates the record",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        }
+      },
+      {
+        "name": "create_time",
+        "description": "create time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "update_time",
+        "description": "update time in timestamp unix",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 1,
+          "reason": "Audit trail"
+        },
+        "format": "timestamp"
+      },
+      {
+        "name": "user_id",
+        "description": "Reference to the owner user",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Internal relation"
+        }
+      },
+      {
+        "name": "name",
+        "description": "Name of the jam session",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Business data"
+        }
+      },
+      {
+        "name": "config",
+        "description": "JSON string storing jam configuration",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Application configuration"
+        },
+        "nullable": true
+      },
+      {
+        "name": "phases",
+        "description": "JSON string storing phase information",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Application logic"
+        },
+        "nullable": true
+      },
+      {
+        "name": "tasks",
+        "description": "JSON string storing jam tasks",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Application logic"
+        },
+        "nullable": true
+      },
+      {
+        "name": "is_active",
+        "description": "Boolean indicating if the jam is currently active",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Status flag"
+        }
+      },
+      {
+        "name": "is_finished",
+        "description": "Boolean indicating if the jam has finished",
+        "type": 3,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Status flag"
+        }
+      },
+      {
+        "name": "started_at",
+        "description": "Timestamp when the jam started",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "nullable": true,
+        "format": "timestamp"
+      },
+      {
+        "name": "finished_at",
+        "description": "Timestamp when the jam finished",
+        "type": 1,
+        "compliance": {
+          "confidentiality": 2,
+          "reason": "Audit trail"
+        },
+        "nullable": true,
+        "format": "timestamp"
+      }
+    ],
+    "indexes": [
+      {
+        "fields": [
+          "id"
+        ],
+        "unique": true,
+        "primary": true,
+        "order": false
+      },
+      {
+        "fields": [
+          "user_id"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "is_active"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_creator"
+        ],
+        "order": false
+      },
+      {
+        "fields": [
+          "data_updater"
+        ],
+        "order": false
+      }
+    ],
+    "relations": [
+      {
+        "referencing_fields": [
+          "user_id"
+        ],
+        "referenced_entity": {
+          "name": "user"
+        },
+        "referenced_fields": [
+          "id"
+        ],
+        "cascade": true
+      }
+    ]
+  },
+  "task": {
+    "id": "6990af6569a8fa68c5c8d5a6",
+    "root": "69908dc61925cde7a6b343b5",
+    "project": "69908dc61925cde7a6b343b4",
+    "user": "a851d3c0-60d1-70cc-fc0e-e26cfe9c4b3e"
+  },
+  "namespace": {
+    "id": "01987547fc6c72ecb453bd2736bd4ea0",
+    "tenant": 2,
+    "name": "global-1",
+    "default": true
+  },
+  "revision": 1
+}
